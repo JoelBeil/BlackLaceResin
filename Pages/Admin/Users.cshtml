@@ -1,0 +1,20 @@
+@page
+@model BlackLaceResin.Pages.Admin.UsersModel
+@{
+    ViewData["Title"] = "Manage users";
+}
+<section class="section admin-page">
+    <a asp-page="Index">Back to administration</a>
+    <h1>Manage users</h1>
+    <p>Administrators have full access to the site, including customer messages and user administration. Promote only people you trust.</p>
+    @if (Model.StatusMessage is not null) { <p class="status-message" role="status">@Model.StatusMessage</p> }
+    <ul class="admin-list">
+        @foreach (var user in Model.Users)
+        {
+            <li><span>@user.Username</span>
+                @if (user.IsAdmin) { <strong>Administrator</strong> }
+                else { <form method="post" asp-page-handler="Promote" asp-route-id="@user.Id"><button type="submit">Make administrator</button></form> }
+            </li>
+        }
+    </ul>
+</section>

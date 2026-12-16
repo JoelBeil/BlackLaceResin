@@ -1,0 +1,10 @@
+@page "/piece/{id:int}"
+@model BlackLaceResin.Pages.PieceModel
+@{
+    ViewData["Title"] = Model.Product.Title;
+    var product = Model.Product;
+}
+<section class="detail wrap"><div class="detail-images">
+@if (product.Photos.Count == 0) { <div class="image-placeholder">Photo coming soon</div> }
+@foreach (var photo in product.Photos) { <a class="image-view" href="@Url.Content("~/images/" + photo.Id)" aria-label="Enlarge photo of @product.Title"><img src="@Url.Content("~/images/" + photo.Id + "?thumbnail=true")" alt="@(string.IsNullOrWhiteSpace(photo.Description) ? product.Title : photo.Description)" loading="lazy" /></a> }
+</div><div><a class="text-link back-link" asp-page="@(product.Quantity == 0 ? "/Portfolio" : "/Shop")">&#8592; Back to @(product.Quantity == 0 ? "the portfolio" : "the collection")</a><p class="eyebrow">HAND-POURED IN OHIO</p><h1>@product.Title</h1>@if (product.Quantity > 0) { <p class="price">@product.Price</p><p class="note">@product.Quantity available. Checkout is not yet available.</p> } else { <p class="note">This piece is no longer available. Ask the artist about making something similar.</p><a class="button" asp-page="/Request" asp-route-id="@product.Id">Request a piece</a> }<div class="detail-copy">@product.Description</div><div class="detail-meta"><p><strong>Materials:</strong> @product.Materials</p>@if (!string.IsNullOrEmpty(product.Dimensions)) { <p><strong>Dimensions:</strong> @product.Dimensions</p> }<p>Each piece is handmade. Slight variations in color and pattern and tiny micro-bubbles are natural characteristics of hand-poured resin.</p></div></div></section>

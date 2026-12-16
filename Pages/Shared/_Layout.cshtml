@@ -1,0 +1,34 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="Hand-poured resin art, made with love in Ohio." />
+    <title>@ViewData["Title"] | Black Lace Resin</title>
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/management.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/admin.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/account.css" asp-append-version="true" />
+</head>
+<body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <div class="announcement">HAND-POURED IN OHIO <span aria-hidden="true">&#10022;</span> MADE WITH LOVE</div>
+    <header class="site-header">
+        <div class="header-inner wrap">
+            <a class="brand" asp-page="/Index"><img src="~/branding/banner.png" alt="Black Lace Resin Collection" /></a>
+            <nav class="nav" aria-label="Main navigation">
+                <a asp-page="/Index">Home</a><a asp-page="/Shop">Shop</a><a asp-page="/Portfolio">Portfolio</a><a asp-page="/About">Our story</a>
+            </nav>
+        </div>
+    </header>
+    <main id="main">@RenderBody()</main>
+    <footer class="site-footer">
+        <div><p class="footer-brand">Black Lace Resin</p><p>Elegant resin art, poured by hand,<br />and made with love.</p></div>
+        <div class="footer-links"><a asp-page="/Shop">The collection</a><a asp-page="/Portfolio">Portfolio</a><a asp-page="/About">Our story</a><a asp-page="/Privacy">Privacy</a>@if (User.Identity?.IsAuthenticated == true) { @if (User.IsInRole("Admin")) { <a asp-page="/Admin/Index">Owner</a> } <span>Signed in as @User.Identity.Name</span><form method="post" asp-page="/Admin/Logout"><button class="footer-signout" type="submit">Sign out</button></form> } else { <a asp-page="/Admin/Login">Sign in</a><a asp-page="/Account/Register">Register</a> }</div>
+        <p class="copyright">&copy; @DateTime.UtcNow.Year Black Lace Resin <span aria-hidden="true">&#10022;</span> Hand-poured in Ohio</p>
+    </footer>
+    <dialog id="image-dialog" class="image-dialog" aria-label="Enlarged product photo"><button type="button" class="image-close" aria-label="Close image">&times;</button><img alt="" /></dialog>
+    <script src="~/js/image-dialog.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

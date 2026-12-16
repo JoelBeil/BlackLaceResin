@@ -1,0 +1,22 @@
+@page
+@model BlackLaceResin.Pages.Admin.MessagesModel
+@{
+    ViewData["Title"] = "Customer messages";
+}
+<section class="section admin-page">
+    <a asp-page="Index">Back to administration</a>
+    <h1>Customer messages</h1>
+    @if (Model.Messages.Count == 0) { <p>No messages yet.</p> }
+    <ul class="admin-list">
+        @foreach (var message in Model.Messages)
+        {
+            <li>
+                <h2>@message.ProductTitle</h2>
+                <p>From: @message.Name (@message.Email)</p>
+                <p>Received: <time datetime="@message.CreatedUtc">@message.CreatedUtc</time></p>
+                <p class="admin-message">@message.Message</p>
+                <form method="post" asp-page-handler="Delete" asp-route-id="@message.Id"><button type="submit">Delete message</button></form>
+            </li>
+        }
+    </ul>
+</section>

@@ -1,0 +1,8 @@
+﻿@page
+@using BlackLaceResin.Infrastructure
+@inject CatalogRepository Catalog
+@{
+    ViewData["Title"] = "Privacy";
+    var content = Catalog.GetContent("privacy");
+}
+<section class="reading wrap section"><p class="eyebrow">THE DETAILS</p><h1>@content.Title</h1><p>Account registration stores your username and a one-way password hash in the site database. An essential sign-in cookie is used to keep you signed in. Contact the site owner about your account data.</p><div class="editable-copy">@content.Body</div></section>

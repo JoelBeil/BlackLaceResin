@@ -1,0 +1,52 @@
+@page
+@model BlackLaceResin.Pages.Admin.ProductModel
+@{
+    ViewData["Title"] = Model.Product is null ? "Create product" : "Edit product";
+}
+<section class="section admin-page">
+    <a asp-page="Index">Back to administration</a>
+    <h1>@ViewData["Title"]</h1>
+    <form method="post" asp-route-id="@Model.Product?.Id" class="admin-form">
+        <div asp-validation-summary="All" role="alert"></div>
+        <label asp-for="Input.Title"></label><input asp-for="Input.Title" /><span asp-validation-for="Input.Title"></span>
+        <label asp-for="Input.Price"></label><input asp-for="Input.Price" type="number" min="0" max="100000" step="0.01" /><span asp-validation-for="Input.Price"></span>
+        <label asp-for="Input.Materials"></label><input asp-for="Input.Materials" /><span asp-validation-for="Input.Materials"></span>
+        <label asp-for="Input.Dimensions"></label><input asp-for="Input.Dimensions" /><span asp-validation-for="Input.Dimensions"></span>
+        <label asp-for="Input.Description"></label><textarea asp-for="Input.Description" rows="8"></textarea><span asp-validation-for="Input.Description"></span>
+        <label asp-for="Input.Quantity"></label><input asp-for="Input.Quantity" type="number" min="0" max="100000" /><span asp-validation-for="Input.Quantity"></span>
+        <button type="submit">Save product</button>
+    </form>
+    @if (Model.Product is not null)
+    {
+        <h2>Images</h2>
+        <p>The first image is featured.</p>
+        <ul class="admin-list">
+            @foreach (var photo in Model.Product.Photos)
+            {
+                <li>
+                    <img src="/images/@(photo.Id)?thumbnail=true" alt="@photo.Description" width="150" />
+                    <span>@photo.FileName</span><span>@photo.Description</span>
+                    <form method="post" asp-page-handler="FeatureImage" asp-route-id="@Model.Product.Id" asp-route-imageId="@photo.Id"><button type="submit">Make featured</button></form>
+                    <form method="post" asp-page-handler="RemoveImage" asp-route-id="@Model.Product.Id" asp-route-imageId="@photo.Id"><button type="submit">Remove image</button></form>
+                </li>
+            }
+        </ul>
+        <form method="post" enctype="multipart/form-data" asp-page-handler="Upload" asp-route-id="@Model.Product.Id" class="admin-form">
+            <label for="image">Add image (up to 15 MB)</label><input id="image" name="image" type="file" accept="image/*" required />
+            <label for="imageDescription">Image description</label><input id="imageDescription" name="imageDescription" maxlength="500" />
+            <button type="submit">Upload image</button>
+        </form>
+        @if (Model.Product.Archived)
+        {
+            <form method="post" asp-page-handler="Restore" asp-route-id="@Model.Product.Id"><button type="submit">Restore product</button></form>
+        }
+        else
+        {
+            <form method="post" asp-page-handler="Archive" asp-route-id="@Model.Product.Id"><button type="submit">Archive product</button></form>
+        }
+    }
+    else
+    {
+        <p>Save the product first to add images.</p>
+    }
+</section>

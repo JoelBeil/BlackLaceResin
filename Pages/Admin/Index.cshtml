@@ -1,0 +1,29 @@
+@page
+@model BlackLaceResin.Pages.Admin.IndexModel
+@{
+    ViewData["Title"] = "Manage the shop";
+}
+<section class="section admin-page">
+    <h1>Manage the shop</h1>
+    <nav aria-label="Administration" class="admin-nav">
+        <a asp-page="Product">Create product</a>
+        <a asp-page="Content" asp-route-key="home">Home content</a>
+        <a asp-page="Content" asp-route-key="about">About content</a>
+        <a asp-page="Content" asp-route-key="privacy">Privacy content</a>
+        <a asp-page="Messages">Messages</a>
+        <a asp-page="Users">Manage users</a>
+    </nav>
+    <form method="post" asp-page="Logout"><button type="submit">Sign out</button></form>
+    <h2>Products</h2>
+    <ul class="admin-list">
+        @foreach (var product in Model.Products)
+        {
+            <li>
+                <a asp-page="Product" asp-route-id="@product.Id">@product.Title</a>
+                <span>@((product.PriceCents / 100m).ToString("C"))</span>
+                <span>Quantity: @product.Quantity</span>
+                @if (product.Archived) { <strong>Archived</strong> }
+            </li>
+        }
+    </ul>
+</section>

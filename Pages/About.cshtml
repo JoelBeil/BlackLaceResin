@@ -1,0 +1,8 @@
+@page
+@using BlackLaceResin.Infrastructure
+@inject CatalogRepository Catalog
+@{
+    ViewData["Title"] = "Our story";
+    var content = Catalog.GetContent("about");
+}
+<section class="reading wrap section"><p class="eyebrow">BEHIND THE PIECES</p><h1>@content.Title</h1><div class="editable-copy">@content.Body</div><a class="text-link" asp-page="/Portfolio">Explore the portfolio &#8594;</a></section>

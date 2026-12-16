@@ -1,0 +1,15 @@
+﻿@page
+@using BlackLaceResin.Infrastructure
+@inject CatalogRepository Catalog
+@{
+    ViewData["Title"] = "Welcome";
+    var featured = Catalog.GetAll().Where(p => p.Quantity > 0 && p.Photos.Count > 0).Take(4).ToList();
+    var home = Catalog.GetContent("home");
+}
+<section class="hero wrap">
+    <div class="hero-copy"><p class="eyebrow">A LITTLE MAGIC, MADE BY HAND</p><h1>@home.Title</h1><p class="editable-copy">@home.Body</p><div class="hero-actions"><a class="button" asp-page="/Shop">Explore the collection <span aria-hidden="true">&#8594;</span></a><a class="text-link" asp-page="/About">Our story</a></div></div>
+    <div class="hero-image">@if (home.ImageId is int imageId) { <a class="image-view" href="@Url.Content("~/images/" + imageId)" aria-label="Enlarge welcome image"><img src="@Url.Content("~/images/" + imageId)" alt="Handmade resin art" /></a> }<div class="hero-stamp">MADE BY HAND<br /><span>&#10022;</span><br />ONE OF A KIND</div></div>
+</section>
+<div class="values"><span>HAND-POURED IN OHIO</span><span aria-hidden="true">&#10022;</span><span>SMALL-BATCH ARTISTRY</span><span aria-hidden="true">&#10022;</span><span>MADE WITH LOVE</span></div>
+<section class="section wrap"><div class="section-heading"><div><p class="eyebrow">A FEW FAVORITES</p><h2>Made to be treasured.</h2><p>A little whimsical, a little gothic, and always uniquely yours.</p></div><a class="text-link" asp-page="/Shop">View the collection &#8594;</a></div><div class="product-grid">@foreach (var product in featured) { <partial name="_ProductCard" model="product" /> }</div></section>
+<section class="story-band"><div><p class="eyebrow">THE BEAUTY OF HANDMADE</p><h2>Made slowly. Loved forever.</h2><p>From shimmering colors to tiny details, every piece is poured and finished by hand in our Ohio craft room. No two are exactly alike, and that's the magic.</p><a class="text-link" asp-page="/About">A little more about us &#8594;</a></div></section>

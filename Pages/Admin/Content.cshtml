@@ -1,0 +1,21 @@
+@page
+@model BlackLaceResin.Pages.Admin.ContentModel
+@{
+    ViewData["Title"] = $"Edit {Model.Key} content";
+}
+<section class="section admin-page">
+    <a asp-page="Index">Back to administration</a>
+    <h1>@ViewData["Title"]</h1>
+    <form method="post" enctype="multipart/form-data" asp-route-key="@Model.Key" class="admin-form">
+        <div asp-validation-summary="All" role="alert"></div>
+        <label asp-for="Input.Title"></label><input asp-for="Input.Title" /><span asp-validation-for="Input.Title"></span>
+        <label asp-for="Input.Body"></label><textarea asp-for="Input.Body" rows="12"></textarea><span asp-validation-for="Input.Body"></span>
+        @if (Model.Key == "home")
+        {
+            @if (Model.ImageId is not null) { <img src="/images/@(Model.ImageId)?thumbnail=true" alt="Current home image" width="200" /> }
+            <label asp-for="Image">Replace image (up to 15 MB)</label><input asp-for="Image" type="file" accept="image/*" />
+            <label asp-for="Input.ImageDescription">Image description</label><input asp-for="Input.ImageDescription" />
+        }
+        <button type="submit">Save content</button>
+    </form>
+</section>

@@ -1,0 +1,8 @@
+@page
+@using BlackLaceResin.Infrastructure
+@inject CatalogRepository Catalog
+@{
+    ViewData["Title"] = "The collection";
+    var products = Catalog.GetAll().Where(p => p.Quantity > 0).ToList();
+}
+<section class="wrap catalog-section"><div class="page-head"><p class="eyebrow">A LITTLE SOMETHING SPECIAL</p><h1>The collection</h1><p class="page-intro">Handmade pieces for your favorite corners and curiosities.</p></div><div class="notice">Checkout is not yet available.</div>@if (products.Count == 0) { <p>No pieces are currently available. Visit the portfolio to request a creation.</p> }<div class="product-grid">@foreach (var product in products) { <partial name="_ProductCard" model="product" /> }</div></section>

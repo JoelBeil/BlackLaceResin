@@ -1,0 +1,13 @@
+@model BlackLaceResin.Domain.Product
+<article class="product-card">
+    @if (Model.Photos.Count > 0)
+    {
+        <a class="image-view" href="@Url.Content("~/images/" + Model.Photos[0].Id)" aria-label="Enlarge photo of @Model.Title"><img src="@Url.Content("~/images/" + Model.Photos[0].Id + "?thumbnail=true")" alt="@Model.Title" loading="lazy" /></a>
+    }
+    else
+    {
+        <div class="image-placeholder">Photo coming soon</div>
+    }
+    <a asp-page="/Piece" asp-route-id="@Model.Id"><h3>@Model.Title</h3></a>
+    @if (Model.Quantity > 0) { <p class="price">@Model.Price</p> }
+</article>

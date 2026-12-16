@@ -1,0 +1,8 @@
+@page
+@using BlackLaceResin.Infrastructure
+@inject CatalogRepository Catalog
+@{
+    ViewData["Title"] = "Portfolio";
+    var products = Catalog.GetAll().Where(p => p.Quantity == 0).ToList();
+}
+<section class="wrap catalog-section"><div class="page-head"><p class="eyebrow">A WORLD OF LITTLE WONDERS</p><h1>The portfolio</h1><p class="page-intro">Previously made pieces. See something you love? Request a similar creation.</p></div>@if (TempData["Confirmation"] is string confirmation) { <p class="notice" role="status">@confirmation</p> }@if (products.Count == 0) { <p>There are no sold pieces in the portfolio yet. Explore the available collection in the shop.</p> }<div class="product-grid">@foreach (var product in products) { <div><partial name="_ProductCard" model="product" /><a class="button portfolio-request" asp-page="/Request" asp-route-id="@product.Id">Request a piece</a></div> }</div></section>

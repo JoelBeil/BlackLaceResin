@@ -1,0 +1,18 @@
+@page
+@model BlackLaceResin.Pages.Account.RegisterModel
+@{
+    ViewData["Title"] = "Create an account";
+}
+<section class="section admin-page">
+    <h1>Create an account</h1>
+    <p>Use your email address or choose a username, and a password of at least 12 characters. The first registered account becomes the site administrator.</p>
+    <form method="post" class="admin-form">
+        <div asp-validation-summary="All" role="alert"></div>
+        <label asp-for="Username">Email address or username</label><input asp-for="Username" autocomplete="username" />
+        <label asp-for="Password"></label><input asp-for="Password" autocomplete="new-password" />
+        <label asp-for="ConfirmPassword">Confirm password</label><input asp-for="ConfirmPassword" autocomplete="new-password" />
+        <button type="submit">Create account</button>
+    </form>
+    <p>Already registered? <a asp-page="/Admin/Login">Sign in</a>.</p>
+    <p class="note">Your username and a secure password hash are stored to operate your account. See our <a asp-page="/Privacy">privacy notice</a>.</p>
+</section>

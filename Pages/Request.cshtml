@@ -1,0 +1,6 @@
+@page "/request/{id:int}"
+@model BlackLaceResin.Pages.RequestModel
+@{
+    ViewData["Title"] = "Request a piece";
+}
+<section class="reading wrap section"><p class="eyebrow">A LITTLE SOMETHING JUST FOR YOU</p><h1>Request a piece</h1><p>Tell the artist what you love about <strong>@Model.Product.Title</strong>. Handmade pieces vary; a new piece may not be identical.</p><form method="post" class="form-stack"><div asp-validation-summary="ModelOnly" role="alert"></div><div><label asp-for="Name"></label><input asp-for="Name" autocomplete="name" /><span asp-validation-for="Name"></span></div><div><label asp-for="Email"></label><input asp-for="Email" type="email" autocomplete="email" /><span asp-validation-for="Email"></span></div><div><label asp-for="Message"></label><textarea asp-for="Message"></textarea><span asp-validation-for="Message"></span></div><p class="note">Your name, email and message are stored so the artist can respond. Please do not include sensitive information. See our <a asp-page="/Privacy">privacy notice</a>.</p><div><button class="button" type="submit">Send request</button></div></form></section>
